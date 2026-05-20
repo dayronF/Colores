@@ -1,19 +1,21 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 
-import { App } from './app';
+import { AppComponent } from './app';
+import { ChartComponent } from './components/chart/chart';
+import { ColorsComponent } from './components/colors/colors';
 
 @NgModule({
   declarations: [
-    App
+    AppComponent,
+    ChartComponent,
+    ColorsComponent
   ],
   imports: [
-    BrowserModule
+    BrowserModule,
+    CommonModule
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay()),
-  ],
-  bootstrap: [App]
+  bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

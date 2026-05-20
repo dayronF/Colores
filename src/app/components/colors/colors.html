@@ -1,0 +1,12 @@
+<div class="botonera">
+  <button
+    *ngFor="let pigmento of catalogo; let i = index"
+    class="boton-pigmento"
+    [class.boton-pigmento--activo]="indiceActivo === i"
+    [style.background]="pigmento.hexPrincipal"
+    [attr.aria-label]="pigmento.nombre"
+    (click)="seleccionarPigmento(pigmento, i)"
+  >
+    {{ pigmento.nombre }}
+  </button>
+</div>
