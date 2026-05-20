@@ -1,7 +1,4 @@
-<div class="escenario">
-  <h1 class="escenario__titulo">Explorador de color</h1>
-
-  <app-chart [pigmento]="pigmentoVigente"></app-chart>
-
-  <app-colors (pigmentoElegido)="recibirPigmento($event)"></app-colors>
+<div class="pagina">
+  <app-chart [colorActual]="colorSeleccionado"></app-chart>
+  <app-colors (colorElegido)="cambiarColor($event)"></app-colors>
 </div>

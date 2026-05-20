@@ -1,12 +1,5 @@
 import { Component } from '@angular/core';
 
-interface Pigmento {
-  nombre: string;
-  hexPrincipal: string;
-  hexClaro: string;
-  hexBorde: string;
-}
-
 @Component({
   selector: 'app-root',
   standalone: false,
@@ -15,14 +8,9 @@ interface Pigmento {
 })
 export class AppComponent {
 
-  pigmentoVigente: Pigmento = {
-    nombre: 'Océano',
-    hexPrincipal: '#185FA5',
-    hexClaro: '#E6F1FB',
-    hexBorde: '#B5D4F4'
-  };
+  colorSeleccionado: string = '#2980B9';
 
-  recibirPigmento(pigmento: Pigmento): void {
-    this.pigmentoVigente = pigmento;
+  cambiarColor(color: string) {
+    this.colorSeleccionado = color;
   }
 }

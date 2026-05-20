@@ -1,6 +1,4 @@
-<div class="marco" [ngStyle]="estiloMarco">
-  <div class="nucleo" [ngStyle]="estiloNucleo">
-    <span class="nucleo__etiqueta">{{ pigmentoActivo.nombre }}</span>
-    <span class="nucleo__hex">{{ pigmentoActivo.hexPrincipal }}</span>
+<div class="cuadro" [style.background]="colorActual">
+  <div class="cuadro-interno" [style.background]="colorActual + '55'">
   </div>
 </div>

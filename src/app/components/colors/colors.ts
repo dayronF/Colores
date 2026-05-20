@@ -1,12 +1,5 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 
-interface Pigmento {
-  nombre: string;
-  hexPrincipal: string;
-  hexClaro: string;
-  hexBorde: string;
-}
-
 @Component({
   selector: 'app-colors',
   standalone: false,
@@ -15,19 +8,16 @@ interface Pigmento {
 })
 export class ColorsComponent {
 
-  @Output() pigmentoElegido = new EventEmitter<Pigmento>();
+  @Output() colorElegido = new EventEmitter<string>();
 
-  indiceActivo: number = 0;
-
-  catalogo: Pigmento[] = [
-    { nombre: 'Océano',   hexPrincipal: '#185FA5', hexClaro: '#E6F1FB', hexBorde: '#B5D4F4' },
-    { nombre: 'Selva',    hexPrincipal: '#0F6E56', hexClaro: '#E1F5EE', hexBorde: '#9FE1CB' },
-    { nombre: 'Amapola',  hexPrincipal: '#993556', hexClaro: '#FBEAF0', hexBorde: '#F4C0D1' },
-    { nombre: 'Ámbar',    hexPrincipal: '#BA7517', hexClaro: '#FAEEDA', hexBorde: '#FAC775' },
+  colores = [
+    { nombre: 'Amarillo', valor: '#F5C518' },
+    { nombre: 'Verde',    valor: '#27AE60' },
+    { nombre: 'Azul',     valor: '#2980B9' },
+    { nombre: 'Rojo',     valor: '#E74C3C' },
   ];
 
-  seleccionarPigmento(pigmento: Pigmento, indice: number): void {
-    this.indiceActivo = indice;
-    this.pigmentoElegido.emit(pigmento);
+  elegirColor(color: string) {
+    this.colorElegido.emit(color);
   }
 }
